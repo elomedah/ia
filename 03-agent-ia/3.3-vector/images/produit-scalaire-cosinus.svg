@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="790" viewBox="0 0 1100 790" role="img" aria-labelledby="title desc">
+  <title id="title">Produit scalaire et cosinus : visualiser l'angle θ</title>
+  <desc id="desc">Dans un repère orthonormé, le vecteur bleu u pointe de l'origine (0, 0) vers (1, 0). Le vecteur vert v pointe vers (0.6, 0.8). Tous deux ont une longueur de 1. L'angle θ entre les flèches vaut environ 53.1 degrés. Leur produit scalaire vaut 0.6, égal au cosinus de θ.</desc>
+  <rect x="0" y="0" width="1100" height="790" fill="#ffffff"/>
+  <text x="50" y="52" font-family="Arial" font-size="28" font-weight="bold" fill="#0f172a">Produit scalaire et cosinus : visualiser l'angle θ</text>
+  <text x="50" y="87" font-family="Arial" font-size="18" fill="#475569">Exemple en deux dimensions : les deux vecteurs ont une longueur de 1.</text>
+
+  <!-- Repère orthonormé : origine (120, 600), 360 pixels par unité. -->
+  <line x1="192" y1="220" x2="192" y2="600" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="264" y1="220" x2="264" y2="600" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="336" y1="220" x2="336" y2="600" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="408" y1="220" x2="408" y2="600" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="480" y1="220" x2="480" y2="600" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="120" y1="240" x2="552" y2="240" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="120" y1="312" x2="552" y2="312" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="120" y1="384" x2="552" y2="384" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="120" y1="456" x2="552" y2="456" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="120" y1="528" x2="552" y2="528" stroke="#e2e8f0" stroke-width="1"/>
+
+  <line x1="95" y1="600" x2="579" y2="600" stroke="#334155" stroke-width="2"/>
+  <polygon points="592,600 578,594 578,606" fill="#334155"/>
+  <line x1="120" y1="625" x2="120" y2="190" stroke="#334155" stroke-width="2"/>
+  <polygon points="120,177 114,191 126,191" fill="#334155"/>
+  <text x="585" y="632" font-family="Arial" font-size="21" fill="#334155">x</text>
+  <text x="90" y="190" font-family="Arial" font-size="21" fill="#334155">y</text>
+  <text x="322" y="633" font-family="Arial" font-size="17" fill="#047857">0.6</text>
+  <text x="474" y="633" font-family="Arial" font-size="17" fill="#2563eb">1</text>
+  <text x="76" y="318" font-family="Arial" font-size="17" fill="#047857">0.8</text>
+  <text x="94" y="246" font-family="Arial" font-size="17" fill="#475569">1</text>
+
+  <line x1="120" y1="312" x2="336" y2="312" stroke="#86cdb6" stroke-width="2" stroke-dasharray="7 6"/>
+  <line x1="336" y1="312" x2="336" y2="600" stroke="#86cdb6" stroke-width="2" stroke-dasharray="7 6"/>
+
+  <!-- Secteur et arc de rayon 100 entre les deux vecteurs : θ = arccos(0.6). -->
+  <polygon points="120,600 220,600 218.481,582.635 213.969,565.798 206.603,550 196.604,535.721 184.279,523.396 180,520" fill="#fff7ed"/>
+  <polyline points="220,600 218.481,582.635 213.969,565.798 206.603,550 196.604,535.721 184.279,523.396 180,520" fill="none" stroke="#ea580c" stroke-width="4"/>
+  <text x="245" y="552" font-family="Arial" font-size="25" font-weight="bold" fill="#c2410c">θ ≈ 53.1°</text>
+
+  <!-- Vecteurs unitaires u = (1, 0) et v = (0.6, 0.8). -->
+  <line x1="120" y1="600" x2="462" y2="600" stroke="#2563eb" stroke-width="6"/>
+  <polygon points="480,600 460,591 460,609" fill="#2563eb"/>
+  <line x1="120" y1="600" x2="325.2" y2="326.4" stroke="#059669" stroke-width="6"/>
+  <polygon points="336,312 318,324.75 332.4,335.55" fill="#059669"/>
+  <circle cx="120" cy="600" r="5" fill="#0f172a"/>
+  <text x="353" y="294" font-family="Arial" font-size="21" font-weight="bold" fill="#047857">v = (0.6, 0.8)</text>
+  <text x="353" y="324" font-family="Arial" font-size="18" fill="#047857">Longueur = 1</text>
+  <text x="368" y="677" font-family="Arial" font-size="21" font-weight="bold" fill="#2563eb">u = (1, 0)</text>
+  <text x="368" y="706" font-family="Arial" font-size="18" fill="#2563eb">Longueur = 1</text>
+  <text x="50" y="666" font-family="Arial" font-size="20" font-weight="bold" fill="#0f172a">Origine (0, 0)</text>
+
+  <rect x="650" y="158" width="400" height="147" rx="12" fill="#fff7ed"/>
+  <text x="673" y="195" font-family="Arial" font-size="22" font-weight="bold" fill="#c2410c">θ : l'angle entre les flèches</text>
+  <text x="673" y="234" font-family="Arial" font-size="19" fill="#9a3412">Il se mesure à l'origine commune.</text>
+  <text x="673" y="274" font-family="Arial" font-size="21" font-weight="bold" fill="#9a3412">Ici : θ ≈ 53.1° et cos(θ) = 0.6</text>
+
+  <rect x="650" y="332" width="400" height="147" rx="12" fill="#eff6ff"/>
+  <text x="673" y="369" font-family="Arial" font-size="22" font-weight="bold" fill="#1d4ed8">Calculer le produit scalaire</text>
+  <text x="673" y="408" font-family="Arial" font-size="20" fill="#1e3a8a">u.dot(v) = 1 × 0.6 + 0 × 0.8</text>
+  <text x="673" y="450" font-family="Arial" font-size="23" font-weight="bold" fill="#1e3a8a">u.dot(v) = 0.6</text>
+
+  <rect x="650" y="506" width="400" height="174" rx="12" fill="#ecfdf5"/>
+  <text x="673" y="543" font-family="Arial" font-size="22" font-weight="bold" fill="#047857">Faire le lien avec le cosinus</text>
+  <text x="673" y="582" font-family="Arial" font-size="20" fill="#065f46">u · v = ‖u‖ × ‖v‖ × cos(θ)</text>
+  <text x="673" y="618" font-family="Arial" font-size="20" fill="#065f46">u · v = 1 × 1 × cos(θ)</text>
+  <text x="673" y="656" font-family="Arial" font-size="22" font-weight="bold" fill="#065f46">Donc u.dot(v) = cos(θ) = 0.6</text>
+
+  <text x="50" y="762" font-family="Arial" font-size="17" fill="#64748b">Les vecteurs sont normalisés : leur produit scalaire donne directement la similarité cosinus.</text>
+</svg>

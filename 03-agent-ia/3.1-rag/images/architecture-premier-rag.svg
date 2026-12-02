@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="1120" viewBox="0 0 1540 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Architecture de l'assistant RAG documentaire</title>
+  <desc id="desc">La source GitHub repo-metadata fournit knowledge_base.json au notebook Python. À l'initialisation, load_faq_data télécharge les fiches et build_index construit l'index lexical minsearch en mémoire. Pour chaque question de l'étudiant, search consulte cet index avec le filtre repository égal à ia. build_prompt assemble la question et les quatre fiches sélectionnées. llm transmet les consignes et le prompt à l'API OpenAI, puis reçoit le texte et les informations de consommation. rag renvoie la réponse, les fiches sources et la consommation à l'étudiant. La base complète reste dans l'application.</desc>
+  <rect x="0" y="0" width="1540" height="1120" fill="#ffffff"/>
+  <text x="40" y="51" font-family="Arial" font-size="32" font-weight="bold" fill="#0f172a">Architecture de votre premier assistant RAG</text>
+  <text x="40" y="89" font-family="Arial" font-size="20" fill="#475569">Source documentaire, application Python et service de génération : qui fait quoi, et quelles données circulent ?</text>
+
+  <!-- Frontière de l'application : tout ce cadre s'exécute dans le notebook. -->
+  <rect x="350" y="131" width="820" height="885" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="376" y="168" font-family="Arial" font-size="23" font-weight="bold" fill="#0f172a">Votre application Python · rag.ipynb</text>
+  <text x="867" y="168" font-family="Arial" font-size="17" fill="#475569">Codespaces ou poste local</text>
+  <rect x="375" y="191" width="770" height="206" rx="12" fill="#eff6ff"/>
+  <text x="397" y="220" font-family="Arial" font-size="19" font-weight="bold" fill="#1e3a8a">1. INITIALISATION · une fois par session du notebook</text>
+  <text x="397" y="463" font-family="Arial" font-size="19" font-weight="bold" fill="#065f46">2. À CHAQUE QUESTION · orchestration par rag(question)</text>
+
+  <!-- Composants externes, à gauche : la source et l'utilisateur. -->
+  <rect x="40" y="225" width="260" height="170" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="60" y="257" font-family="Arial" font-size="21" font-weight="bold" fill="#0f172a">Source documentaire</text>
+  <text x="60" y="290" font-family="Arial" font-size="19" fill="#334155">GitHub · repo-metadata</text>
+  <text x="60" y="321" font-family="Arial" font-size="19" font-weight="bold" fill="#334155">knowledge_base.json</text>
+  <text x="60" y="352" font-family="Arial" font-size="17" fill="#475569">Fiches préparées + liens</text>
+  <text x="60" y="377" font-family="Arial" font-size="17" fill="#475569">vers les cours du dépôt ia</text>
+
+  <rect x="40" y="530" width="260" height="200" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <circle cx="78" cy="566" r="11" fill="#334155"/>
+  <rect x="63" y="581" width="30" height="17" rx="7" fill="#334155"/>
+  <text x="109" y="576" font-family="Arial" font-size="23" font-weight="bold" fill="#0f172a">Étudiant</text>
+  <text x="60" y="625" font-family="Arial" font-size="18" fill="#334155">Pose sa question et lit</text>
+  <text x="60" y="653" font-family="Arial" font-size="18" fill="#334155">la réponse dans le notebook.</text>
+  <text x="60" y="697" font-family="Arial" font-size="17" fill="#475569">« Où apprendre MLflow ? »</text>
+
+  <!-- Initialisation. -->
+  <rect x="400" y="240" width="300" height="130" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="420" y="272" font-family="Arial" font-size="22" font-weight="bold" fill="#1d4ed8">Chargement des fiches</text>
+  <text x="420" y="306" font-family="Arial" font-size="20" fill="#0f172a">load_faq_data()</text>
+  <text x="420" y="337" font-family="Arial" font-size="18" fill="#475569">requests.get() → liste de fiches</text>
+
+  <rect x="800" y="240" width="300" height="130" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="820" y="272" font-family="Arial" font-size="22" font-weight="bold" fill="#1d4ed8">Index lexical minsearch</text>
+  <text x="820" y="306" font-family="Arial" font-size="20" fill="#0f172a">build_index() · Index.fit()</text>
+  <text x="820" y="337" font-family="Arial" font-size="18" fill="#475569">En mémoire pendant la session</text>
+
+  <!-- Recherche et augmentation. -->
+  <rect x="400" y="520" width="300" height="140" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <text x="420" y="552" font-family="Arial" font-size="22" font-weight="bold" fill="#047857">Recherche lexicale</text>
+  <text x="420" y="585" font-family="Arial" font-size="20" fill="#0f172a">search(question)</text>
+  <text x="420" y="614" font-family="Arial" font-size="18" fill="#475569">Filtre : repository = ia</text>
+  <text x="420" y="641" font-family="Arial" font-size="18" fill="#475569">Sélection des 4 premières fiches</text>
+
+  <rect x="800" y="520" width="300" height="140" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <text x="820" y="552" font-family="Arial" font-size="22" font-weight="bold" fill="#047857">Construction du prompt</text>
+  <text x="820" y="585" font-family="Arial" font-size="18" fill="#0f172a">build_prompt(question, results)</text>
+  <text x="820" y="614" font-family="Arial" font-size="17" fill="#475569">Question + fiches au format JSON</text>
+  <text x="820" y="641" font-family="Arial" font-size="18" fill="#475569">Contenu, identifiants et liens</text>
+
+  <!-- Génération et résultat retourné par rag. -->
+  <rect x="800" y="780" width="300" height="140" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="820" y="812" font-family="Arial" font-size="22" font-weight="bold" fill="#6d28d9">Appel du modèle</text>
+  <text x="820" y="840" font-family="Arial" font-size="19" fill="#0f172a">llm(prompt)</text>
+  <text x="820" y="864" font-family="Arial" font-size="17" fill="#0f172a">llm_client.responses.create()</text>
+  <text x="820" y="888" font-family="Arial" font-size="17" fill="#475569">Envoi : consignes + prompt</text>
+  <text x="820" y="910" font-family="Arial" font-size="16" fill="#475569">Modèle et clé configurés via .env</text>
+
+  <rect x="400" y="780" width="300" height="140" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="420" y="812" font-family="Arial" font-size="22" font-weight="bold" fill="#047857">Résultat de rag()</text>
+  <text x="420" y="847" font-family="Arial" font-size="19" fill="#0f172a">Réponse en français</text>
+  <text x="420" y="878" font-family="Arial" font-size="18" fill="#475569">Fiches sources et liens GitHub</text>
+  <text x="420" y="906" font-family="Arial" font-size="17" fill="#475569">answer · documents · usage</text>
+
+  <rect x="1210" y="719" width="305" height="242" rx="16" fill="#faf5ff" stroke="#c4b5fd" stroke-width="2"/>
+  <text x="1230" y="754" font-family="Arial" font-size="21" font-weight="bold" fill="#6d28d9">Service externe · HTTPS</text>
+  <rect x="1240" y="780" width="245" height="140" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="1260" y="814" font-family="Arial" font-size="23" font-weight="bold" fill="#6d28d9">API OpenAI · LLM</text>
+  <text x="1260" y="853" font-family="Arial" font-size="19" fill="#0f172a">Génération de la réponse</text>
+  <text x="1260" y="886" font-family="Arial" font-size="17" fill="#475569">À partir du contexte reçu</text>
+
+  <!-- Flèches : chargement et mise à disposition de l'index. -->
+  <line x1="300" y1="305" x2="388" y2="305" stroke="#2563eb" stroke-width="2.5"/>
+  <polygon points="400,305 387,299 387,311" fill="#2563eb"/>
+  <text x="310" y="286" font-family="Arial" font-size="14" fill="#1d4ed8">JSON (HTTPS)</text>
+  <line x1="700" y1="305" x2="788" y2="305" stroke="#2563eb" stroke-width="2.5"/>
+  <polygon points="800,305 787,299 787,311" fill="#2563eb"/>
+  <text x="727" y="286" font-family="Arial" font-size="15" fill="#1d4ed8">Fiches</text>
+  <polyline points="950,370 950,485 550,485 550,507" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+  <polygon points="550,520 544,507 556,507" fill="#2563eb"/>
+  <text x="966" y="430" font-family="Arial" font-size="16" fill="#1d4ed8">Index consulté</text>
+
+  <!-- La question est utilisée pour la recherche ET pour construire le prompt. -->
+  <line x1="300" y1="570" x2="388" y2="570" stroke="#334155" stroke-width="2.5"/>
+  <polygon points="400,570 387,564 387,576" fill="#334155"/>
+  <text x="313" y="555" font-family="Arial" font-size="15" fill="#334155">Question</text>
+  <circle cx="330" cy="570" r="3" fill="#334155"/>
+  <polyline points="330,570 330,505 950,505 950,509" fill="none" stroke="#64748b" stroke-width="1.5"/>
+  <polygon points="950,520 945,509 955,509" fill="#64748b"/>
+  <text x="708" y="501" font-family="Arial" font-size="14" fill="#475569">Question originale</text>
+  <line x1="700" y1="590" x2="788" y2="590" stroke="#059669" stroke-width="2.5"/>
+  <polygon points="800,590 787,584 787,596" fill="#059669"/>
+  <text x="726" y="574" font-family="Arial" font-size="15" fill="#047857">Top-4</text>
+
+  <!-- Documents conservés pour inspection ; prompt envoyé pour génération. -->
+  <line x1="550" y1="660" x2="550" y2="768" stroke="#059669" stroke-width="2.5"/>
+  <polygon points="550,780 544,767 556,767" fill="#059669"/>
+  <text x="566" y="726" font-family="Arial" font-size="17" fill="#047857">Fiches sources</text>
+  <line x1="950" y1="660" x2="950" y2="768" stroke="#059669" stroke-width="2.5"/>
+  <polygon points="950,780 944,767 956,767" fill="#059669"/>
+  <text x="966" y="726" font-family="Arial" font-size="17" fill="#047857">Prompt</text>
+
+  <!-- Requête et réponse de l'API sont deux échanges distincts. -->
+  <line x1="1100" y1="825" x2="1228" y2="825" stroke="#7c3aed" stroke-width="2.5"/>
+  <polygon points="1240,825 1227,819 1227,831" fill="#7c3aed"/>
+  <text x="1135" y="809" font-family="Arial" font-size="16" fill="#6d28d9">Requête</text>
+  <line x1="1240" y1="885" x2="1112" y2="885" stroke="#7c3aed" stroke-width="2.5"/>
+  <polygon points="1100,885 1113,879 1113,891" fill="#7c3aed"/>
+  <text x="1134" y="910" font-family="Arial" font-size="16" fill="#6d28d9">Réponse</text>
+  <line x1="800" y1="870" x2="712" y2="870" stroke="#7c3aed" stroke-width="2.5"/>
+  <polygon points="700,870 713,864 713,876" fill="#7c3aed"/>
+  <text x="727" y="840" font-family="Arial" font-size="15" fill="#6d28d9">Texte</text>
+  <text x="727" y="859" font-family="Arial" font-size="15" fill="#6d28d9">+ usage</text>
+  <polyline points="400,850 330,850 330,711 312,711" fill="none" stroke="#059669" stroke-width="2.5"/>
+  <polygon points="300,711 313,705 313,717" fill="#059669"/>
+  <text x="186" y="809" font-family="Arial" font-size="17" fill="#047857">Réponse + liens</text>
+
+  <text x="376" y="975" font-family="Arial" font-size="18" fill="#475569">L'index complet reste dans l'application ; seules les fiches sélectionnées sont transmises au LLM.</text>
+  <text x="40" y="1060" font-family="Arial" font-size="19" fill="#334155">Sans document retrouvé : rag() renvoie « Aucun document retrouvé. » sans appeler le LLM.</text>
+  <text x="40" y="1093" font-family="Arial" font-size="17" fill="#64748b">L'index est reconstruit après un redémarrage du kernel. La persistance SQLite sera ajoutée dans une leçon suivante.</text>
+</svg>

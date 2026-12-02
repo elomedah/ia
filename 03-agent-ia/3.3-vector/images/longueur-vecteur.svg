@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="790" viewBox="0 0 1100 790" role="img" aria-labelledby="title desc">
+  <title id="title">Longueur et normalisation d'un vecteur dans un repère</title>
+  <desc id="desc">Deux flèches partent de l'origine (0, 0) dans un repère orthonormé. La flèche bleue atteint (3, 4) et mesure 5 unités. La flèche verte atteint (0.6, 0.8) et mesure 1 unité. Elles ont la même direction. Les pointillés bleus montrent les composantes 3 et 4.</desc>
+  <rect x="0" y="0" width="1100" height="790" fill="#ffffff"/>
+  <text x="50" y="52" font-family="Arial" font-size="28" font-weight="bold" fill="#0f172a">La longueur d'un vecteur se voit comme une flèche</text>
+  <text x="50" y="87" font-family="Arial" font-size="18" fill="#475569">Même échelle sur les deux axes : un carreau représente une unité.</text>
+
+  <!-- Repère orthonormé : origine (120, 650), 110 pixels par unité. -->
+  <line x1="120" y1="155" x2="120" y2="650" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="230" y1="155" x2="230" y2="650" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="340" y1="155" x2="340" y2="650" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="450" y1="155" x2="450" y2="650" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="560" y1="155" x2="560" y2="650" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="120" y1="210" x2="582" y2="210" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="120" y1="320" x2="582" y2="320" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="120" y1="430" x2="582" y2="430" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="120" y1="540" x2="582" y2="540" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="120" y1="650" x2="582" y2="650" stroke="#e2e8f0" stroke-width="1"/>
+
+  <line x1="95" y1="650" x2="599" y2="650" stroke="#334155" stroke-width="2"/>
+  <polygon points="610,650 597,644 597,656" fill="#334155"/>
+  <line x1="120" y1="675" x2="120" y2="142" stroke="#334155" stroke-width="2"/>
+  <polygon points="120,130 114,144 126,144" fill="#334155"/>
+  <text x="603" y="681" font-family="Arial" font-size="21" fill="#334155">x</text>
+  <text x="91" y="143" font-family="Arial" font-size="21" fill="#334155">y</text>
+
+  <text x="224" y="678" font-family="Arial" font-size="17" fill="#475569">1</text>
+  <text x="334" y="678" font-family="Arial" font-size="17" fill="#475569">2</text>
+  <text x="444" y="678" font-family="Arial" font-size="17" fill="#2563eb">3</text>
+  <text x="554" y="678" font-family="Arial" font-size="17" fill="#475569">4</text>
+  <text x="93" y="546" font-family="Arial" font-size="17" fill="#475569">1</text>
+  <text x="93" y="436" font-family="Arial" font-size="17" fill="#475569">2</text>
+  <text x="93" y="326" font-family="Arial" font-size="17" fill="#475569">3</text>
+  <text x="93" y="216" font-family="Arial" font-size="17" fill="#2563eb">4</text>
+
+  <!-- Les projections forment un triangle rectangle de côtés 3 et 4. -->
+  <line x1="120" y1="210" x2="450" y2="210" stroke="#93b4ec" stroke-width="2" stroke-dasharray="7 6"/>
+  <line x1="450" y1="210" x2="450" y2="650" stroke="#93b4ec" stroke-width="2" stroke-dasharray="7 6"/>
+  <polyline points="434,650 434,634 450,634" fill="none" stroke="#93b4ec" stroke-width="2"/>
+
+  <!-- Flèche bleue de longueur 5 : direction unitaire (0.6, 0.8). -->
+  <line x1="120" y1="650" x2="439.2" y2="224.4" stroke="#2563eb" stroke-width="6"/>
+  <polygon points="450,210 432,222.75 446.4,233.55" fill="#2563eb"/>
+  <text x="469" y="202" font-family="Arial" font-size="22" font-weight="bold" fill="#2563eb">(3, 4)</text>
+  <rect x="250" y="366" width="155" height="38" rx="8" fill="#eff6ff"/>
+  <text x="263" y="392" font-family="Arial" font-size="19" font-weight="bold" fill="#1d4ed8">Longueur = 5</text>
+
+  <!-- Flèche verte de longueur 1, superposée au début de la bleue. -->
+  <line x1="120" y1="650" x2="176.4" y2="574.8" stroke="#059669" stroke-width="8"/>
+  <polygon points="186,562 168.4,574.05 182,584.25" fill="#059669"/>
+  <line x1="198" y1="562" x2="256" y2="562" stroke="#059669" stroke-width="1.5"/>
+  <rect x="257" y="531" width="213" height="66" rx="8" fill="#ecfdf5"/>
+  <text x="271" y="557" font-family="Arial" font-size="20" font-weight="bold" fill="#047857">(0.6, 0.8)</text>
+  <text x="271" y="583" font-family="Arial" font-size="18" fill="#047857">Longueur = 1</text>
+
+  <circle cx="120" cy="650" r="5" fill="#0f172a"/>
+  <text x="49" y="711" font-family="Arial" font-size="20" font-weight="bold" fill="#0f172a">Origine (0, 0)</text>
+
+  <rect x="660" y="176" width="390" height="151" rx="12" fill="#eff6ff"/>
+  <text x="682" y="211" font-family="Arial" font-size="22" font-weight="bold" fill="#1d4ed8">Vecteur initial : [3, 4]</text>
+  <text x="682" y="247" font-family="Arial" font-size="19" fill="#1e3a8a">3 unités vers la droite</text>
+  <text x="682" y="278" font-family="Arial" font-size="19" fill="#1e3a8a">4 unités vers le haut</text>
+  <text x="682" y="309" font-family="Arial" font-size="19" font-weight="bold" fill="#1e3a8a">Longueur = √(3² + 4²) = 5</text>
+
+  <text x="682" y="369" font-family="Arial" font-size="21" font-weight="bold" fill="#475569">Normaliser : diviser par 5</text>
+
+  <rect x="660" y="401" width="390" height="151" rx="12" fill="#ecfdf5"/>
+  <text x="682" y="436" font-family="Arial" font-size="22" font-weight="bold" fill="#047857">Vecteur normalisé : [0.6, 0.8]</text>
+  <text x="682" y="474" font-family="Arial" font-size="19" fill="#065f46">3 ÷ 5 = 0.6 et 4 ÷ 5 = 0.8</text>
+  <text x="682" y="515" font-family="Arial" font-size="19" font-weight="bold" fill="#065f46">Longueur = √(0.6² + 0.8²) = 1</text>
+
+  <text x="682" y="611" font-family="Arial" font-size="21" font-weight="bold" fill="#0f172a">Même origine, même direction.</text>
+  <text x="682" y="645" font-family="Arial" font-size="20" fill="#475569">La flèche verte est 5 fois plus courte.</text>
+  <text x="682" y="679" font-family="Arial" font-size="20" fill="#475569">Les deux vecteurs ont 2 composantes.</text>
+  <text x="50" y="762" font-family="Arial" font-size="17" fill="#64748b">Les deux flèches partent de (0, 0). La verte recouvre le début de la bleue.</text>
+</svg>
